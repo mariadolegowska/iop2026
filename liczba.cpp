@@ -2,9 +2,32 @@
 
 using namespace std;
 
+bool czy_doskonala(int n) {
+	if (n <= 1) return false;
+	int suma = 1;
+	for (int i = 2; i * i <= n; i++) { 
+		if (n % i == 0) {
+			suma += i;
+			if (i * i != n){
+				suma += n / i;
+			}
+			
+		}
+		
+	}
+	return suma == n;
+}
+
+
+
 int main(){
 	int a;
 	cin >> a;
-	cout << a;
+	if (czy_doskonala(a)) {
+		cout << "Liczba " << a << " jest doskonala.";
+	}
+	else {
+		cout << "Liczba " << a << " nie jest doskonala.";
+	}
 	return 0;
 }

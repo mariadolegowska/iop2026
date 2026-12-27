@@ -29,5 +29,10 @@ int main(){
 	else {
 		cout << "Liczba " << a << " nie jest doskonala.";
 	}
+	if(!(cin >> a) || a <= 0){
+		cout << "Blad: nie podano dodatniej liczby naturalnej.";
+		return 1;
+	}
+	cout << a;
 	return 0;
 }
